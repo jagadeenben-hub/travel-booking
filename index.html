@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Bus — Futuristic Luxury Commuting</title>
+    <!-- Google Fonts: Space Grotesk, Outfit, and Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-bus-simple logo-icon"></i>
+                <span class="logo-text">Mini Bus</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="home"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="#" class="nav-item" data-target="features"><i class="fa-solid fa-lightbulb"></i> Features</a>
+                <a href="#" class="nav-item" data-target="explore" id="nav-explore"><i class="fa-solid fa-route"></i> Explore Routes <i class="fa-solid fa-lock lock-indicator"></i></a>
+                <a href="#" class="nav-item" data-target="my-bookings" id="nav-bookings"><i class="fa-solid fa-receipt"></i> My Tickets <i class="fa-solid fa-lock lock-indicator"></i></a>
+                <a href="#" class="nav-item" data-target="login" id="nav-login-btn"><i class="fa-solid fa-right-to-bracket"></i> Login / Register</a>
+            </nav>
+            <div class="user-profile logged-out" id="sidebar-profile">
+                <div class="guest-profile">
+                    <i class="fa-solid fa-user-astronaut guest-avatar"></i>
+                    <div class="profile-info">
+                        <span class="name">Guest Voyager</span>
+                        <span class="status">Offline</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="welcome-text">
+                    <h1 id="welcome-heading">Welcome to Mini Bus</h1>
+                    <p id="welcome-sub">Autonomous, ultra-fast, premium shuttle commutes.</p>
+                </div>
+                <div class="header-actions">
+                    <!-- Wallet HUD -->
+                    <div class="wallet-hud" id="wallet-hud" style="display: none;">
+                        <i class="fa-solid fa-wallet"></i>
+                        <span>$<span id="wallet-balance-val">150.00</span></span>
+                    </div>
+                    <button class="theme-toggle" id="theme-toggle-btn" title="Toggle Theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <div class="notification-badge">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="badge" id="notif-count">1</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- HOME / HERO VIEW -->
+            <section id="home-view" class="view-section active-view">
+                <div class="hero-banner">
+                    <div class="hero-content">
+                        <span class="hero-tag">New Fleet Released</span>
+                        <h2>The Future of Commuting is Here.</h2>
+                        <p>Enjoy luxury seats, 10Gbps satellite WiFi, and individual micro-climates inside our self-driving electric minibuses.</p>
+                        <button class="cta-btn" id="hero-cta-btn">Book Your Seat Now <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                    <div class="hero-image-overlay">
+                        <img src="minibus_hero.jpg" alt="Mini Bus Hero">
+                    </div>
+                </div>
+
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <h3>99.9%</h3>
+                        <p>On-Time Arrival</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>10 Gbps</h3>
+                        <p>Starlink WiFi</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Zero</h3>
+                        <p>Carbon Emissions</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FEATURES VIEW -->
+            <section id="features-view" class="view-section">
+                <div class="section-title-bar">
+                    <h2>Advanced Cabin Features</h2>
+                    <p class="subtitle">Why commuting with Mini Bus beats any standard ride-share.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon-box"><i class="fa-solid fa-wifi"></i></div>
+                        <h3>Hyper-Speed Satellite WiFi</h3>
+                        <p>Stream 4K videos, play online multiplayer games, or conduct video calls without any lag using high-speed Starlink receivers.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-box"><i class="fa-solid fa-couch"></i></div>
+                        <h3>Ergonomic Sleep Pods</h3>
+                        <p>Recline your chair up to 150° with heated cushions, neck massage rollers, and an acoustic sound-isolation canopy.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-box"><i class="fa-solid fa-temperature-half"></i></div>
+                        <h3>Micro-Climate Controls</h3>
+                        <p>Every single seat has dedicated AC vents and climate sliders customizable to your exact temperature preference.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-box"><i class="fa-solid fa-solar-panel"></i></div>
+                        <h3>Zero Carbon Propulsion</h3>
+                        <p>Our fleets run purely on high-density solid-state batteries charged with green solar grids. Eco-friendly transit.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ROUTE EXPLORER VIEW (LOCKED TO GUESTS) -->
+            <section id="explore-view" class="view-section">
+                <div class="search-container">
+                    <div class="search-tabs">
+                        <button class="search-tab active" data-type="express"><i class="fa-solid fa-bolt"></i> Express Routes</button>
+                        <button class="search-tab" data-type="city"><i class="fa-solid fa-city"></i> City Shuttles</button>
+                        <button class="search-tab" data-type="scenic"><i class="fa-solid fa-mountain-sun"></i> Scenic Cruises</button>
+                    </div>
+
+                    <!-- Express Route Form -->
+                    <div class="search-form active" id="form-express">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label><i class="fa-solid fa-location-crosshairs"></i> Departure Station</label>
+                                <input type="text" id="route-from" placeholder="Enter station" value="Neo Metro Hub (NMH)">
+                            </div>
+                            <div class="input-group">
+                                <label><i class="fa-solid fa-location-dot"></i> Arrival Station</label>
+                                <input type="text" id="route-to" placeholder="Enter destination" value="Silicon Valley East (SVE)">
+                            </div>
+                            <div class="input-group">
+                                <label><i class="fa-regular fa-calendar"></i> Travel Date</label>
+                                <input type="date" id="route-date" value="2026-07-25">
+                            </div>
+                            <div class="input-group">
+                                <label><i class="fa-solid fa-couch"></i> Cabin Preference</label>
+                                <select id="route-class">
+                                    <option value="lounge" selected>VIP Tech Lounge</option>
+                                    <option value="comfort">Comfort Cabin</option>
+                                    <option value="sleeper">Sleeper Pod</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="search-submit-btn" id="btn-search-express"><i class="fa-solid fa-magnifying-glass"></i> Find Rides</button>
+                    </div>
+
+                    <!-- City Shuttles Form -->
+                    <div class="search-form" id="form-city">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label><i class="fa-solid fa-map-pin"></i> Pick-up Location</label>
+                                <input type="text" id="city-from" placeholder="Current address" value="Downtown Crossing">
+                            </div>
+                            <div class="input-group">
+                                <label><i class="fa-solid fa-flag-checkered"></i> Drop-off Location</label>
+                                <input type="text" id="city-to" placeholder="Drop-off address" value="Innovation District Hub">
+                            </div>
+                            <div class="input-group">
+                                <label><i class="fa-regular fa-clock"></i> Departure Hour</label>
+                                <input type="time" id="city-time" value="08:30">
+                            </div>
+                            <div class="input-group">
+                                <label><i class="fa-solid fa-user-group"></i> Passengers</label>
+                                <select id="city-passengers">
+                                    <option value="1" selected>1 Passenger</option>
+                                    <option value="2">2 Passengers</option>
+                                    <option value="4">4 Passengers</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="search-submit-btn" id="btn-search-city"><i class="fa-solid fa-magnifying-glass"></i> Search Shuttles</button>
+                    </div>
+
+                    <!-- Scenic Cruises Form -->
+                    <div class="search-form" id="form-scenic">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label><i class="fa-solid fa-map"></i> Scenic Route</label>
+                                <input type="text" id="scenic-route" placeholder="Pacific Highway Loop" value="Pacific Highway Loop">
+                            </div>
+                            <div class="input-group">
+                                <label><i class="fa-regular fa-calendar"></i> Date</label>
+                                <input type="date" id="scenic-date" value="2026-08-01">
+                            </div>
+                            <div class="input-group">
+                                <label><i class="fa-solid fa-champagne-glasses"></i> Package Tier</label>
+                                <select id="scenic-tier">
+                                    <option value="skydeck" selected>Glass Skydeck Tour</option>
+                                    <option value="basic">Standard Sightseeing</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="search-submit-btn" id="btn-search-scenic"><i class="fa-solid fa-magnifying-glass"></i> Explore Cruises</button>
+                    </div>
+                </div>
+
+                <div class="section-title-bar">
+                    <h2>Trending Mini Bus Routes</h2>
+                    <div class="category-filters">
+                        <button class="filter-btn active" data-filter="all">All Routes</button>
+                        <button class="filter-btn" data-filter="popular">Popular</button>
+                        <button class="filter-btn" data-filter="deals">Top Discounts</button>
+                    </div>
+                </div>
+
+                <div class="destinations-grid" id="offers-grid">
+                    <!-- Cards populated dynamically -->
+                </div>
+            </section>
+
+            <!-- TICKET DASHBOARD VIEW (LOCKED TO GUESTS) -->
+            <section id="my-bookings-view" class="view-section">
+                <div class="section-title-bar">
+                    <h2>Active Bus Tickets</h2>
+                    <p class="subtitle">Present your ticket codes and QR codes to the driver at boarding.</p>
+                </div>
+                <div class="bookings-list" id="bookings-container">
+                    <!-- Bookings populated dynamically -->
+                </div>
+            </section>
+
+            <!-- LOGIN & REGISTRATION VIEW -->
+            <section id="login-view" class="view-section">
+                <div class="login-wrapper">
+                    <div class="login-card" id="auth-card">
+                        <div class="auth-tabs">
+                            <button class="auth-tab-btn active" id="tab-login-trigger">Sign In</button>
+                            <button class="auth-tab-btn" id="tab-signup-trigger">Register</button>
+                        </div>
+
+                        <!-- Login Form -->
+                        <form id="login-form" class="auth-form active">
+                            <h3>Welcome Back</h3>
+                            <p class="subtext">Access your shuttle bookings and loyalty points.</p>
+                            
+                            <div class="input-field-group">
+                                <label><i class="fa-regular fa-envelope"></i> Email Address</label>
+                                <input type="email" id="login-email" placeholder="alina@example.com" value="alina@example.com" required>
+                            </div>
+                            <div class="input-field-group">
+                                <label><i class="fa-solid fa-key"></i> Password</label>
+                                <input type="password" id="login-password" placeholder="••••••••" value="password123" required>
+                            </div>
+                            <button type="submit" class="auth-submit-btn">Sign In <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
+                        </form>
+
+                        <!-- Register Form -->
+                        <form id="signup-form" class="auth-form">
+                            <h3>Create Voyager Account</h3>
+                            <p class="subtext">Sign up to book premium seats and earn rewards.</p>
+                            
+                            <div class="input-field-group">
+                                <label><i class="fa-regular fa-user"></i> Full Name</label>
+                                <input type="text" id="signup-name" placeholder="Alina Chen" required>
+                            </div>
+                            <div class="input-field-group">
+                                <label><i class="fa-regular fa-envelope"></i> Email Address</label>
+                                <input type="email" id="signup-email" placeholder="voyager@example.com" required>
+                            </div>
+                            <div class="input-field-group">
+                                <label><i class="fa-solid fa-key"></i> Secure Password</label>
+                                <input type="password" id="signup-password" placeholder="Min. 8 characters" required>
+                            </div>
+                            <button type="submit" class="auth-submit-btn">Register <i class="fa-solid fa-user-plus"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- BOOKING FLOW OVERLAY MODAL -->
+    <div class="modal-overlay" id="booking-modal">
+        <div class="modal-card">
+            <button class="close-modal-btn" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body">
+                <!-- Left: Seat Selector -->
+                <div class="modal-details-side">
+                    <div class="modal-header-info">
+                        <span class="badge" id="modal-item-type">VIP Tech Lounge</span>
+                        <h2 id="modal-item-title">Neo Metro Hub to Silicon Valley East</h2>
+                        <p class="subtitle" id="modal-item-subtitle"><i class="fa-solid fa-bus-simple"></i> CyberCruiser fleet • AC • WiFi</p>
+                    </div>
+
+                    <!-- Seating Plan Slot -->
+                    <div class="interactive-container">
+                        <div id="interactive-content"></div>
+                    </div>
+                </div>
+
+                <!-- Right: Summary & Checkout -->
+                <div class="modal-summary-side">
+                    <h3>Ticket Summary</h3>
+                    <div class="summary-card">
+                        <div class="summary-row">
+                            <span class="label">Date</span>
+                            <span class="val" id="summary-date">July 25, 2026</span>
+                        </div>
+                        <div class="summary-row" id="summary-selection-row">
+                            <span class="label">Selected Seats</span>
+                            <span class="val" id="summary-selection">Seat 03 (VIP Single)</span>
+                        </div>
+                        <hr class="summary-divider">
+                        <div class="summary-row">
+                            <span class="label">Base Fare</span>
+                            <span class="val" id="summary-base-price">$45.00</span>
+                        </div>
+                        <div class="summary-row" id="coupon-discount-row" style="display: none; color: var(--accent-green);">
+                            <span class="label">Coupon Discount</span>
+                            <span class="val" id="summary-discount">-$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="label">Booking Fee</span>
+                            <span class="val" id="summary-taxes">$3.50</span>
+                        </div>
+                        <hr class="summary-divider">
+                        <div class="summary-row total-row">
+                            <span class="label">Total Price</span>
+                            <span class="val" id="summary-total">$48.50</span>
+                        </div>
+                    </div>
+
+                    <!-- Promo Code Area -->
+                    <div class="promo-box">
+                        <div class="promo-input-group">
+                            <input type="text" id="promo-code-input" placeholder="Enter coupon (e.g. CYBER50)">
+                            <button id="btn-apply-promo">Apply</button>
+                        </div>
+                        <span class="promo-feedback" id="promo-feedback-lbl"></span>
+                    </div>
+
+                    <!-- Payment Details with wallet selector -->
+                    <div class="payment-form">
+                        <h4>Choose Payment Mode</h4>
+                        <div class="pay-mode-selector">
+                            <button class="pay-tab active" id="pay-mode-wallet"><i class="fa-solid fa-wallet"></i> Wallet Credits</button>
+                            <button class="pay-tab" id="pay-mode-card"><i class="fa-regular fa-credit-card"></i> Credit Card</button>
+                        </div>
+
+                        <div id="payment-input-container">
+                            <!-- Wallet view -->
+                            <div class="wallet-payment-info" id="wallet-payment-view">
+                                <p>Paying using Voyager Wallet Balance.</p>
+                                <span class="wallet-balance-rem">Available: $<span id="checkout-wallet-bal">150.00</span></span>
+                            </div>
+                            <!-- Card view (hidden by default) -->
+                            <div class="card-input-box" id="card-payment-view" style="display: none;">
+                                <i class="fa-regular fa-credit-card"></i>
+                                <input type="text" id="checkout-card-val" placeholder="4111 2222 3333 4444" value="4111 •••• •••• 9845" disabled>
+                            </div>
+                        </div>
+
+                        <button class="confirm-booking-btn" id="btn-confirm-payment">Book Ticket <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
